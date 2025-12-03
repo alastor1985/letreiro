@@ -1,0 +1,90 @@
+/* styles.css */
+:root{
+  --screen-width: 900px;
+  --screen-height: 150px;
+  --screen-padding: 20px;
+  --text-align: center;
+  --speed-seconds: 8s;
+  --bg-color: #0b1220;
+  --panel-color: #0f1724;
+  --text-color: #ffd166;
+  --font-size: 28px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,#e6eef8,#f7fbff);
+  color: #0f1724;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.screen {
+  width: var(--screen-width);
+  height: var(--screen-height);
+  padding: var(--screen-padding);
+  background: linear-gradient(180deg, var(--bg-color), var(--panel-color));
+  overflow: hidden;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px auto;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.6);
+}
+
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.marquee {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--text-color);
+  font-size: var(--font-size);
+  font-weight: 600;
+  text-align: var(--text-align);
+  will-change: transform;
+  animation-name: slideLR;
+  animation-duration: var(--speed-seconds);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes slideLR {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%);  }
+}
+
+.controls {
+  width: var(--screen-width);
+  margin: 12px auto 40px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: #0f1724;
+}
+
+.controls label { font-weight: 600; color: #111827; }
+.controls input[type="range"] { width: 260px; }
+.controls select, .controls input[type="number"] {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+@media (max-width: 980px){
+  :root { --screen-width: calc(100% - 40px); }
+  .controls { width: calc(100% - 40px); flex-wrap: wrap; }
+}
